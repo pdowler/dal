@@ -84,6 +84,8 @@ public class PointFormatTest
 {
     private static final Logger log = Logger.getLogger(PointFormatTest.class);
 
+    PointFormat format = new PointFormat(true);
+    
     public PointFormatTest() { }
     
     /**
@@ -95,7 +97,6 @@ public class PointFormatTest
         log.debug("testValue");
         try
         {
-            PointFormat format = new PointFormat();
             Point expected = new Point(12.0, 34.0);
             
             String result = format.format(expected);
@@ -116,8 +117,6 @@ public class PointFormatTest
     {
         log.debug("testInvalidStringRep");
 
-        PointFormat format = new PointFormat();
-        
         String tooShort = "12.0";
         String tooLong = "12.0 34.0 56.0";
 
@@ -132,8 +131,6 @@ public class PointFormatTest
     public void testNull() throws Exception
     {
         log.debug("testNull");
-
-        PointFormat format = new PointFormat();
 
         String s = format.format(null);
         Assert.assertEquals("", s);

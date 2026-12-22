@@ -67,7 +67,6 @@
 
 package ca.nrc.cadc.dali.util;
 
-import ca.nrc.cadc.dali.DoubleInterval;
 import ca.nrc.cadc.dali.Interval;
 import ca.nrc.cadc.dali.Range;
 import java.util.Iterator;
@@ -82,19 +81,20 @@ public class RangeFormat implements Format<Range> {
 
     private static final Logger log = Logger.getLogger(RangeFormat.class);
 
-    private final DoubleIntervalArrayFormat diaf = new DoubleIntervalArrayFormat();
-    private final DoubleArrayFormat fmt ;
+    private final DoubleIntervalArrayFormat fmt;
+    private final DoubleArrayFormat daf;
 
     private final boolean sia2clip;
 
     public RangeFormat(boolean voTableStyle, boolean sia2clip) {
-        this.fmt = new DoubleArrayFormat(voTableStyle);
+        this.fmt = new DoubleIntervalArrayFormat(voTableStyle); // parse
+        this.daf = new DoubleArrayFormat(voTableStyle);         // format
         this.sia2clip = sia2clip;
     }
 
     @Override
     public Range parse(String s) {
-        Interval<Double>[] dis = diaf.parse(s);
+        Interval<Double>[] dis = fmt.parse(s);
         if (dis.length != 2) {
             throw new IllegalArgumentException("invalid range: found " + dis.length + " intervals");
         }
@@ -126,44 +126,6 @@ public class RangeFormat implements Format<Range> {
         if (t == null) {
             return "";
         }
-        return fmt.format(new Iterator<Double>() {
-            private int num = 0;
-
-            @Override
-            public boolean hasNext() {
-                return (num < 4);
-            }
-
-            @Override
-            public Double next() {
-                if (!hasNext()) {
-                    throw new NoSuchElementException();
-                }
-                double d;
-                num++;
-                switch (num) {
-                    case 1:
-                        d = t.getLongitude().getLower();
-                        return d;
-                    case 2:
-                        d = t.getLongitude().getUpper();
-                        return d;
-                    case 3:
-                        d = t.getLatitude().getLower();
-                        return d;
-                    case 4:
-                        d = t.getLatitude().getUpper();
-                        return d;
-                    default:
-                        throw new RuntimeException("BUG: range coordinate iteration reached " + num);
-                }
-            }
-
-            // java7 support
-            @Override
-            public void remove() {
-                throw new UnsupportedOperationException();
-            }
-        });
+        return daf.format(t.toArray());
     }
 }

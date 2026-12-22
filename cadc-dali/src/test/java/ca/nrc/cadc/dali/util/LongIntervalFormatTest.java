@@ -70,7 +70,7 @@
 package ca.nrc.cadc.dali.util;
 
 
-import ca.nrc.cadc.dali.LongInterval;
+import ca.nrc.cadc.dali.Interval;
 import org.apache.log4j.Logger;
 import org.junit.Assert;
 import org.junit.Test;
@@ -83,6 +83,8 @@ public class LongIntervalFormatTest
 {
     private static final Logger log = Logger.getLogger(LongIntervalFormatTest.class);
 
+    LongIntervalFormat format = new LongIntervalFormat();
+    
     public LongIntervalFormatTest() { }
     
     /**
@@ -94,12 +96,11 @@ public class LongIntervalFormatTest
         log.debug("testValue");
         try
         {
-            LongIntervalFormat format = new LongIntervalFormat();
-            LongInterval expected = new LongInterval(1l, 2l);
+            Interval<Long> expected = new Interval<Long>(1l, 2l);
             
             String result = format.format(expected);
             Assert.assertEquals("no extra whitespace", result.trim(), result);
-            LongInterval actual = format.parse(result);
+            Interval<Long> actual = format.parse(result);
 
             Assert.assertEquals(expected, actual);
         }
@@ -115,8 +116,6 @@ public class LongIntervalFormatTest
     {
         log.debug("testInvalidStringRep");
 
-        LongIntervalFormat format = new LongIntervalFormat();
-        
         String tooShort = "1";
         String tooLong = "1 2 3";
 
@@ -132,12 +131,10 @@ public class LongIntervalFormatTest
     {
         log.debug("testNull");
 
-        LongIntervalFormat format = new LongIntervalFormat();
-
         String s = format.format(null);
         Assert.assertEquals("", s);
 
-        LongInterval object = format.parse(null);
+        Interval<Long> object = format.parse(null);
         Assert.assertNull(object);
     }
 }

@@ -88,6 +88,8 @@ public class FloatArrayFormatTest
         Log4jInit.setLevel("ca", Level.INFO);
     }
 
+    FloatArrayFormat format = new FloatArrayFormat(true);
+
     public FloatArrayFormatTest() { }
 
     /**
@@ -99,7 +101,6 @@ public class FloatArrayFormatTest
         log.debug("testValue");
         try
         {
-            FloatArrayFormat format = new FloatArrayFormat();
             float[] expected = new float[] { 1.0f, 2.5f, 3.9f };
 
             String result = format.format(expected);
@@ -125,8 +126,6 @@ public class FloatArrayFormatTest
     public void testNull() throws Exception
     {
         log.debug("testNull");
-
-        FloatArrayFormat format = new FloatArrayFormat();
 
         String s = format.format(null);
         assertEquals("", s);

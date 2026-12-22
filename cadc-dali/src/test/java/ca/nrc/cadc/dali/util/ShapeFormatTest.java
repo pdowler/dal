@@ -68,7 +68,7 @@
 package ca.nrc.cadc.dali.util;
 
 import ca.nrc.cadc.dali.Circle;
-import ca.nrc.cadc.dali.DoubleInterval;
+import ca.nrc.cadc.dali.Interval;
 import ca.nrc.cadc.dali.Point;
 import ca.nrc.cadc.dali.Polygon;
 import ca.nrc.cadc.dali.Range;
@@ -91,6 +91,8 @@ public class ShapeFormatTest {
         Log4jInit.setLevel("ca.nrc.cadc.dali", Level.INFO);
     }
     
+    ShapeFormat format = new ShapeFormat(true, false);
+    
     public ShapeFormatTest() {
     }
 
@@ -98,7 +100,7 @@ public class ShapeFormatTest {
     public void testCircle() {
         log.debug("testCircle");
         try {
-            ShapeFormat format = new ShapeFormat();
+            
             Circle expected = new Circle(new Point(12.0, 34.0), 0.5);
 
             String result = format.format(expected);
@@ -119,8 +121,7 @@ public class ShapeFormatTest {
     public void testRange() {
         log.debug("testRange");
         try {
-            ShapeFormat format = new ShapeFormat();
-            Range expected = new Range(new DoubleInterval(0.0, 180.0), new DoubleInterval(-10.0, 10.0));
+            Range expected = new Range(new Interval<Double>(0.0, 180.0), new Interval<Double>(-10.0, 10.0));
 
             String result = format.format(expected);
             log.info("testRange: " + result);
@@ -140,7 +141,7 @@ public class ShapeFormatTest {
     public void testRangeSIA2Parse() {
         log.debug("testRangeSIA2Parse");
         try {
-            ShapeFormat format = new ShapeFormat(false);
+            ShapeFormat format = new ShapeFormat(true, false);
             String input = "range -Inf +inf -inf +Inf"; // SIA-2.0 POS parameter section 2.1.1
             log.info("testRangeSIA2Parse: " + input);
             try {
@@ -151,10 +152,10 @@ public class ShapeFormatTest {
             }
             
             // enable sia2 mode
-            format = new ShapeFormat(true);
+            format = new ShapeFormat(true, true);
             Shape actual = format.parse(input);
 
-            Range expected = new Range(new DoubleInterval(0.0, 360.0), new DoubleInterval(-90.0, 90.0));
+            Range expected = new Range(new Interval<Double>(0.0, 360.0), new Interval<Double>(-90.0, 90.0));
             Range ac = (Range) actual;
             Assert.assertEquals(expected, ac);
         } catch (Exception unexpected) {
@@ -167,7 +168,6 @@ public class ShapeFormatTest {
     public void testPolygon() {
         log.debug("testPolygon");
         try {
-            ShapeFormat format = new ShapeFormat();
             Polygon expected = new Polygon();
             expected.getVertices().add(new Point(10.0, 10.0));
             expected.getVertices().add(new Point(12.0, 10.0));
@@ -191,8 +191,6 @@ public class ShapeFormatTest {
     public void testInvalidStringRep() throws Exception {
         log.debug("testInvalidStringRep");
 
-        ShapeFormat format = new ShapeFormat();
-
         String tooShort = "point 12.0";
         String tooLong = "point 12.0 34.0 56.0";
 
@@ -210,8 +208,6 @@ public class ShapeFormatTest {
     @Test
     public void testNull() throws Exception {
         log.debug("testNull");
-
-        ShapeFormat format = new ShapeFormat();
 
         String s = format.format(null);
         Assert.assertEquals("", s);

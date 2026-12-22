@@ -86,16 +86,15 @@ public class CircleFormatTest
 
     public CircleFormatTest() { }
     
-    /**
-     * Test of format and parse method, of class ByteArrayFormat.
-     */
+    CircleFormat format = new CircleFormat(true);
+    
     @Test
     public void testValue()
     {
         log.debug("testValue");
         try
         {
-            CircleFormat format = new CircleFormat();
+            
             Circle expected = new Circle(new Point(12.0, 34.0), 2.0);
             
             String result = format.format(expected);
@@ -116,8 +115,6 @@ public class CircleFormatTest
     {
         log.debug("testInvalidStringRep");
 
-        CircleFormat format = new CircleFormat();
-        
         String tooShort = "12.0 34.0";
         String tooLong = "12.0 34.0 2.0 3.0";
 
@@ -132,8 +129,6 @@ public class CircleFormatTest
     public void testNull() throws Exception
     {
         log.debug("testNull");
-
-        CircleFormat format = new CircleFormat();
 
         String s = format.format(null);
         Assert.assertEquals("", s);

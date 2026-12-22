@@ -90,16 +90,14 @@ public class DoubleArrayFormatTest
 
     public DoubleArrayFormatTest() { }
 
-    /**
-     * Test of format and parse method, of class DoubleArrayFormat.
-     */
+    DoubleArrayFormat format = new DoubleArrayFormat(true);
+    
     @Test
     public void testValue()
     {
         log.debug("testValue");
         try
         {
-            DoubleArrayFormat format = new DoubleArrayFormat();
             double[] expected = new double[] { 1.0, 2.5, 3.9 };
 
             String result = format.format(expected);
@@ -125,8 +123,6 @@ public class DoubleArrayFormatTest
     public void testNull() throws Exception
     {
         log.debug("testNull");
-
-        DoubleArrayFormat format = new DoubleArrayFormat();
 
         double[] val = null;
         String s = format.format(val);

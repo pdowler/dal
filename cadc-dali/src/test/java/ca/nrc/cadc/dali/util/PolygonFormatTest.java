@@ -84,6 +84,8 @@ public class PolygonFormatTest
 {
     private static final Logger log = Logger.getLogger(PolygonFormatTest.class);
 
+    PolygonFormat format = new PolygonFormat(true);
+    
     public PolygonFormatTest() { }
     
     /**
@@ -95,7 +97,6 @@ public class PolygonFormatTest
         log.debug("testValue");
         try
         {
-            PolygonFormat format = new PolygonFormat();
             Polygon expected = new Polygon();
             expected.getVertices().add(new Point(10.0, 10.0));
             expected.getVertices().add(new Point(12.0, 10.0));
@@ -119,8 +120,6 @@ public class PolygonFormatTest
     {
         log.debug("testInvalidStringRep");
 
-        PolygonFormat format = new PolygonFormat();
-        
         String tooShort = "10.0 10.0 12.0 10.0";
         String tooShortOdd = "10.0 10.0 12.0 10.0 11.0";
         String tooOdd = "10.0 10.0 12.0 10.0 11.0 11.0 8.0";
@@ -139,8 +138,6 @@ public class PolygonFormatTest
     public void testNull() throws Exception
     {
         log.debug("testNull");
-
-        PolygonFormat format = new PolygonFormat();
 
         String s = format.format(null);
         Assert.assertEquals("", s);

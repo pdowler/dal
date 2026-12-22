@@ -121,7 +121,7 @@ public class ParquetReader implements TableReader {
 
     private static final Logger log = Logger.getLogger(ParquetReader.class);
 
-    private final FormatFactory formatFactory = new FormatFactory();
+    private final FormatFactory formatFactory = new FormatFactory(true); // votableStyle==true was default before
     private final List<Format<Object>> formatters = new ArrayList<>();
     private MessageType parquetSchema;
     private List<VOTableField> votableFields;
@@ -255,7 +255,7 @@ public class ParquetReader implements TableReader {
                     case FLOAT:
                         type = "float";
                         if (field.getLogicalTypeAnnotation() instanceof LogicalTypeAnnotation.ListLogicalTypeAnnotation) {
-                            format = new FloatArrayFormat();
+                            format = new FloatArrayFormat(true);
                             arraysize = "*";
                         } else {
                             format = new FloatFormat();
@@ -264,7 +264,7 @@ public class ParquetReader implements TableReader {
                     case DOUBLE:
                         type = "double";
                         if (field.getLogicalTypeAnnotation() instanceof LogicalTypeAnnotation.ListLogicalTypeAnnotation) {
-                            format = new DoubleArrayFormat();
+                            format = new DoubleArrayFormat(true);
                             arraysize = "*";
                         } else {
                             format = new DoubleFormat();

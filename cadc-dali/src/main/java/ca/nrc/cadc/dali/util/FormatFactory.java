@@ -116,21 +116,13 @@ public class FormatFactory {
             }
         } else if (datatype.equalsIgnoreCase("short")) {
             if (isArray(field)) {
-                if ("interval".equalsIgnoreCase(field.xtype)) {
-                    ret = new LongIntervalFormat();
-                } else {
-                    ret = new ShortArrayFormat();
-                }
+                ret = new ShortArrayFormat();
             } else {
                 ret = new ShortFormat(field.nullValue);
             }
         } else if (datatype.equalsIgnoreCase("int")) {
             if (isArray(field)) {
-                if ("interval".equalsIgnoreCase(field.xtype)) {
-                    ret = new LongIntervalFormat();
-                } else {
-                    ret = new IntArrayFormat();
-                }
+                ret = new IntArrayFormat();
             } else {
                 ret = new IntegerFormat(field.nullValue);
             }
@@ -154,10 +146,10 @@ public class FormatFactory {
                     ret = new CircleFormat(votableStyleOutput);
                 } else if ("polygon".equals(field.xtype)) {
                     ret = new PolygonFormat(votableStyleOutput);
-                } else if ("multipolygon".equalsIgnoreCase(field.xtype)) {
-                    ret = new MultiPolygonFormat();
+                //} else if ("multipolygon".equalsIgnoreCase(field.xtype)) {
+                //    ret = new MultiPolygonFormat();
                 } else if ("interval".equalsIgnoreCase(field.xtype)) {
-                    ret = new DoubleIntervalFormat();
+                    ret = new DoubleIntervalFormat(votableStyleOutput);
                 } else if (field.getArrayShape().length == 1) {
                     ret = new FloatArrayFormat(votableStyleOutput);
                 }
@@ -172,16 +164,16 @@ public class FormatFactory {
                     ret = new CircleFormat(votableStyleOutput);
                 } else if ("polygon".equalsIgnoreCase(field.xtype)) {
                     ret = new PolygonFormat(votableStyleOutput);
-                } else if ("multipolygon".equalsIgnoreCase(field.xtype)) {
-                    ret = new MultiPolygonFormat(); // backwards compat: remove asap
+                //} else if ("multipolygon".equalsIgnoreCase(field.xtype)) {
+                //    ret = new MultiPolygonFormat(); // backwards compat: remove asap
                 } else if ("interval".equalsIgnoreCase(field.xtype)) {
                     if (field.getArrayShape().length == 1 && field.getArrayShape()[0] == 2) {
-                        ret = new DoubleIntervalFormat();
+                        ret = new DoubleIntervalFormat(votableStyleOutput);
                     } else if (field.getArrayShape().length == 2 && field.getArrayShape()[0] == 2) {
-                        ret = new DoubleIntervalArrayFormat(); // backwards compat: remove when argus stops using 2x*
+                        ret = new DoubleIntervalArrayFormat(votableStyleOutput); // backwards compat: remove when argus stops using 2x*
                     }
                 } else if ("multiinterval".equals(field.xtype)) {
-                    ret = new DoubleIntervalArrayFormat();
+                    ret = new DoubleIntervalArrayFormat(votableStyleOutput);
                 } else if (field.getArrayShape().length == 1) {
                     ret = new DoubleArrayFormat(votableStyleOutput);
                 } else if (field.getArrayShape().length == 2) {

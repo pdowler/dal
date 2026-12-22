@@ -91,14 +91,14 @@ public class IntervalTest {
     @Test
     public void testDoubleIntervalCtor() {
         try {
-            new DoubleInterval(1.2, 3.4);
+            new Interval<Double>(1.2, 3.4);
 
-            new DoubleInterval(0.0, Double.POSITIVE_INFINITY);
+            new Interval<Double>(0.0, Double.POSITIVE_INFINITY);
 
-            new DoubleInterval(Double.NEGATIVE_INFINITY, 0.0);
+            new Interval<Double>(Double.NEGATIVE_INFINITY, 0.0);
 
             try {
-                new DoubleInterval(1.0, -1.0);
+                new Interval<Double>(1.0, -1.0);
                 Assert.fail("expected IllegalArgumentException");
             } catch (IllegalArgumentException expected) {
                 log.info("expected exception: " + expected);
@@ -112,14 +112,14 @@ public class IntervalTest {
     @Test
     public void testLongIntervalCtor() {
         try {
-            new LongInterval(1L, 3L);
+            new Interval<Long>(1L, 3L);
 
-            new LongInterval(0L, Long.MAX_VALUE);
+            new Interval<Long>(0L, Long.MAX_VALUE);
 
-            new LongInterval(Long.MIN_VALUE, 0L);
+            new Interval<Long>(Long.MIN_VALUE, 0L);
 
             try {
-                new LongInterval(1L, -1L);
+                new Interval<Long>(1L, -1L);
                 Assert.fail("expected IllegalArgumentException");
             } catch (IllegalArgumentException expected) {
                 log.info("expected exception: " + expected);

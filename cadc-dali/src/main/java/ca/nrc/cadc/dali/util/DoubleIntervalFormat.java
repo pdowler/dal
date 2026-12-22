@@ -69,7 +69,6 @@
 
 package ca.nrc.cadc.dali.util;
 
-import ca.nrc.cadc.dali.DoubleInterval;
 import ca.nrc.cadc.dali.Interval;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
@@ -84,54 +83,29 @@ public class DoubleIntervalFormat implements Format<Interval<Double>> {
 
     private static final Logger log = Logger.getLogger(DoubleIntervalFormat.class);
 
-    private DoubleArrayFormat fmt = new DoubleArrayFormat();
+    private DoubleArrayFormat fmt;
 
-    public DoubleIntervalFormat() {
+    public DoubleIntervalFormat(boolean votableStyle) {
+        this.fmt = new DoubleArrayFormat(votableStyle);
     }
 
-    public DoubleInterval parse(String s) {
+    public Interval<Double> parse(String s) {
         if (s == null) {
             return null;
         }
 
-        DoubleArrayFormat daf = new DoubleArrayFormat();
-        double[] vv = daf.parse(s);
+        double[] vv = fmt.parse(s);
         if (vv.length != 2) {
             throw new IllegalArgumentException();
         }
 
-        return new DoubleInterval(vv[0], vv[1]);
+        return new Interval<Double>(vv[0], vv[1]);
     }
 
     public String format(final Interval<Double> t) {
         if (t == null) {
             return "";
         }
-        return fmt.format(new Iterator<Double>() {
-            private int num = 0;
-
-            @Override
-            public boolean hasNext() {
-                return (num < 2);
-            }
-
-            @Override
-            public Double next() {
-                if (!hasNext()) {
-                    throw new NoSuchElementException();
-                }
-                num++;
-                if (num == 1) {
-                    return t.getLower();
-                }
-                return t.getUpper();
-            }
-
-            // java7 support
-            @Override
-            public void remove() {
-                throw new UnsupportedOperationException();
-            }
-        });
+        return fmt.format((double[]) t.getWrappedValue());
     }
 }

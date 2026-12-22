@@ -69,7 +69,7 @@
 
 package ca.nrc.cadc.dali.util;
 
-import ca.nrc.cadc.dali.LongInterval;
+import ca.nrc.cadc.dali.Interval;
 import org.apache.log4j.Logger;
 
 /**
@@ -77,14 +77,14 @@ import org.apache.log4j.Logger;
  *
  * @author pdowler
  */
-public class LongIntervalFormat implements Format<LongInterval> {
+public class LongIntervalFormat implements Format<Interval<Long>> {
 
     private static final Logger log = Logger.getLogger(LongIntervalFormat.class);
 
     public LongIntervalFormat() {
     }
 
-    public LongInterval parse(String s) {
+    public Interval<Long> parse(String s) {
         if (s == null) {
             return null;
         }
@@ -95,10 +95,10 @@ public class LongIntervalFormat implements Format<LongInterval> {
             throw new IllegalArgumentException();
         }
 
-        return new LongInterval(vv[0], vv[1]);
+        return new Interval<Long>(vv[0], vv[1]);
     }
 
-    public String format(LongInterval t) {
+    public String format(Interval<Long> t) {
         if (t == null) {
             return "";
         }

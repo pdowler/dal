@@ -86,12 +86,14 @@ public class MultiShapeFormatTest {
         Log4jInit.setLevel("ca.nrc.cadc.dali", Level.INFO);
     }
 
+    MultiShapeFormat fmt = new MultiShapeFormat(true);
+    
     public MultiShapeFormatTest() { 
     }
     
     @Test
     public void testNull() {
-        MultiShapeFormat fmt = new MultiShapeFormat();
+        
         String zeroLength = fmt.format(null);
         Assert.assertTrue(zeroLength.isEmpty());
     }
@@ -99,7 +101,6 @@ public class MultiShapeFormatTest {
     @Test
     public void testSimpleCircle() {
         String orig = "circle 1.0 2.0 0.5";
-        MultiShapeFormat fmt = new MultiShapeFormat();
         MultiShape ms = fmt.parse(orig);
         log.info("found: " + ms);
         
@@ -112,7 +113,6 @@ public class MultiShapeFormatTest {
     @Test
     public void testSimplePolygon() {
         String orig = "polygon 1.0 2.0 3.0 4.0 5.0 6.0";
-        MultiShapeFormat fmt = new MultiShapeFormat();
         MultiShape ms = fmt.parse(orig);
         log.info("found: " + ms);
         
@@ -126,7 +126,6 @@ public class MultiShapeFormatTest {
     public void testUnion() {
         final String orig = "polygon 1.0 2.0 3.0 4.0 5.0 6.0 circle 1.0 2.0 0.5 polygon 1.0 2.0 3.0 4.0 5.0 6.0";
         
-        MultiShapeFormat fmt = new MultiShapeFormat();
         MultiShape ms = fmt.parse(orig);
         log.info("found: " + ms);
         for (Shape s : ms.getShapes()) {

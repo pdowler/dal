@@ -67,7 +67,6 @@
 
 package ca.nrc.cadc.dali.util;
 
-import ca.nrc.cadc.dali.DoubleInterval;
 import ca.nrc.cadc.dali.Interval;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
@@ -81,9 +80,10 @@ public class DoubleIntervalArrayFormat implements Format<Interval<Double>[]> {
 
     private static final Logger log = Logger.getLogger(DoubleIntervalArrayFormat.class);
 
-    private DoubleArrayFormat fmt = new DoubleArrayFormat();
+    private DoubleArrayFormat fmt;
 
-    public DoubleIntervalArrayFormat() {
+    public DoubleIntervalArrayFormat(boolean votableStyle) {
+        this.fmt = new DoubleArrayFormat(votableStyle);
     }
 
     @Override
@@ -92,13 +92,13 @@ public class DoubleIntervalArrayFormat implements Format<Interval<Double>[]> {
             return null;
         }
 
-        DoubleArrayFormat daf = new DoubleArrayFormat();
-        double[] vv = daf.parse(s);
+        double[] vv = fmt.parse(s);
         int len = vv.length / 2;
-        DoubleInterval[] ret = new DoubleInterval[len];
+        @SuppressWarnings("unchecked")
+        Interval<Double>[] ret = (Interval<Double>[]) new Interval[len];
         try {
             for (int i = 0; i < vv.length; i += 2) {
-                ret[i / 2] = new DoubleInterval(vv[i], vv[i + 1]);
+                ret[i / 2] = new Interval<Double>(vv[i], vv[i + 1]);
             }
         } catch (ArrayIndexOutOfBoundsException ex) {
             throw new IllegalArgumentException("invalid array length for array of interval: " + vv.length);

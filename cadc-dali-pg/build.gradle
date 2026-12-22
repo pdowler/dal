@@ -15,14 +15,14 @@ sourceCompatibility = 11
 
 group = 'org.opencadc'
 
-version = '0.4.0'
+version = '0.4.1'
 
 description = 'OpenCADC DALI PostgreSQL+pgSphere library'
 def git_url = 'https://github.com/opencadc/dal'
 
 dependencies {
     implementation 'org.opencadc:cadc-util:[1.12.0,)'
-    api 'org.opencadc:cadc-dali:[1.1,)'
+    api 'org.opencadc:cadc-dali:[1.2.32,)'
     api 'org.postgresql:postgresql:[42.2.8,)'
 
     testImplementation 'junit:junit:[4.0,5.0)'

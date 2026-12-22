@@ -154,7 +154,7 @@ public class CommonParamValidator {
         if (values == null) {
             return ret;
         }
-        ShapeFormat fmt = new ShapeFormat(true);
+        ShapeFormat fmt = new ShapeFormat(true, true);
         for (String v : values) {
             log.debug("validatePos: " + v);
             Shape shape = fmt.parse(v);
@@ -170,7 +170,7 @@ public class CommonParamValidator {
         if (values == null) {
             return ret;
         }
-        CircleFormat cf = new CircleFormat();
+        CircleFormat cf = new CircleFormat(true);
         for (String v : values) {
             Circle c = cf.parse(v);
             ret.add(c);
@@ -184,7 +184,7 @@ public class CommonParamValidator {
         if (values == null) {
             return ret;
         }
-        PolygonFormat pf = new PolygonFormat();
+        PolygonFormat pf = new PolygonFormat(true);
         for (String v : values) {
             Polygon p = pf.parse(v);
             ret.add(p);
@@ -199,7 +199,7 @@ public class CommonParamValidator {
         if (values == null) {
             return ret;
         }
-        CircleFormat cf = new CircleFormat();
+        CircleFormat cf = new CircleFormat(true);
         for (String v : values) {
             Shape shape = cf.parse(v);
             ret.add(shape);
@@ -209,7 +209,7 @@ public class CommonParamValidator {
         if (values == null) {
             return ret;
         }
-        PolygonFormat pf = new PolygonFormat();
+        PolygonFormat pf = new PolygonFormat(true);
         for (String v : values) {
             Shape shape = pf.parse(v);
             ret.add(shape);
@@ -217,8 +217,8 @@ public class CommonParamValidator {
         return ret;
     }
 
-    public List<Interval> validateBAND(Map<String, List<String>> params) {
-        List<Interval> ret = new ArrayList<>();
+    public List<Interval<Double>> validateBAND(Map<String, List<String>> params) {
+        List<Interval<Double>> ret = new ArrayList<>();
         if (params == null) {
             return ret;
         }
@@ -226,19 +226,19 @@ public class CommonParamValidator {
         if (values == null) {
             return ret;
         }
-        DoubleIntervalFormat fmt = new DoubleIntervalFormat();
+        DoubleIntervalFormat fmt = new DoubleIntervalFormat(true);
         for (String v : values) {
             String vv = scalarToInterval(v);
             log.debug("validateBAND: " + v + " aka " + vv);
-            DoubleInterval di = fmt.parse(vv);
+            Interval<Double> di = fmt.parse(vv);
             ret.add(di);
         }
 
         return ret;
     }
 
-    public List<Interval> validateTIME(Map<String, List<String>> params) {
-        List<Interval> ret = new ArrayList<>();
+    public List<Interval<Double>> validateTIME(Map<String, List<String>> params) {
+        List<Interval<Double>> ret = new ArrayList<>();
         if (params == null) {
             return ret;
         }
@@ -246,11 +246,11 @@ public class CommonParamValidator {
         if (values == null) {
             return ret;
         }
-        DoubleIntervalFormat fmt = new DoubleIntervalFormat();
+        DoubleIntervalFormat fmt = new DoubleIntervalFormat(true);
         for (String v : values) {
             String vv = scalarToInterval(v);
             log.debug("validateBAND: " + v + " aka " + vv);
-            DoubleInterval di = fmt.parse(vv);
+            Interval<Double> di = fmt.parse(vv);
             ret.add(di);
         }
 
@@ -325,8 +325,8 @@ public class CommonParamValidator {
         return ret;
     }
 
-    public List<Interval> validateNumericInterval(String paramName, Map<String, List<String>> params) {
-        List<Interval> ret = new ArrayList<>();
+    public List<Interval<Double>> validateNumericInterval(String paramName, Map<String, List<String>> params) {
+        List<Interval<Double>> ret = new ArrayList<>();
         if (params == null) {
             return ret;
         }
@@ -334,11 +334,11 @@ public class CommonParamValidator {
         if (values == null) {
             return ret;
         }
-        DoubleIntervalFormat fmt = new DoubleIntervalFormat();
+        DoubleIntervalFormat fmt = new DoubleIntervalFormat(true);
         for (String v : values) {
             String vv = v; //scalar2interval(v);
             log.debug("validateNumeric " + paramName + ": " + v + " aka " + vv);
-            DoubleInterval di = fmt.parse(vv);
+            Interval<Double> di = fmt.parse(vv);
             ret.add(di);
         }
 

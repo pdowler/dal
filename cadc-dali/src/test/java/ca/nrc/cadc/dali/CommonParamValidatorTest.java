@@ -249,7 +249,7 @@ public class CommonParamValidatorTest {
                     List<String> vals = new ArrayList<String>();
                     vals.add(tv);
                     params.put(tp, vals);
-                    List<Interval> times = paramValidator.validateBAND(params);
+                    List<Interval<Double>> times = paramValidator.validateBAND(params);
                     Assert.assertNotNull(times);
                     Assert.assertEquals(1, times.size());
                     Interval r = times.get(0);
@@ -280,7 +280,7 @@ public class CommonParamValidatorTest {
                     vals.add(tv);
                     params.put(tp, vals);
                     try {
-                        List<Interval> ranges = paramValidator.validateBAND(params);
+                        List<Interval<Double>> ranges = paramValidator.validateBAND(params);
                         Assert.fail("expected IllegalArgumentException, got: " + ranges.size() + " Range(s)");
                     } catch (IllegalArgumentException expected) {
                         log.debug("caught expected: " + expected);
@@ -295,7 +295,7 @@ public class CommonParamValidatorTest {
                 vals.add(testValues[i]);
             }
             params.put("BAND", vals);
-            List<Interval> times = paramValidator.validateBAND(params);
+            List<Interval<Double>> times = paramValidator.validateBAND(params);
             Assert.assertNotNull(times);
             Assert.assertEquals(3, times.size());
             for (Interval r : times) {
@@ -340,7 +340,7 @@ public class CommonParamValidatorTest {
                     List<String> vals = new ArrayList<String>();
                     vals.add(tv);
                     params.put(tp, vals);
-                    List<Interval> times = paramValidator.validateTIME(params);
+                    List<Interval<Double>> times = paramValidator.validateTIME(params);
                     Assert.assertNotNull(times);
                     Assert.assertEquals(1, times.size());
                     Interval r = times.get(0);
@@ -371,7 +371,7 @@ public class CommonParamValidatorTest {
                     vals.add(tv);
                     params.put(tp, vals);
                     try {
-                        List<Interval> ranges = paramValidator.validateTIME(params);
+                        List<Interval<Double>> ranges = paramValidator.validateTIME(params);
                         Assert.fail("expected IllegalArgumentException, got: " + ranges.size() + " Range(s)");
                     } catch (IllegalArgumentException expected) {
                         log.debug("caught expected: " + expected);
@@ -386,7 +386,7 @@ public class CommonParamValidatorTest {
                 vals.add(testValues[i]);
             }
             params.put("TIME", vals);
-            List<Interval> times = paramValidator.validateTIME(params);
+            List<Interval<Double>> times = paramValidator.validateTIME(params);
             Assert.assertNotNull(times);
             Assert.assertEquals(3, times.size());
             for (Interval r : times) {
@@ -556,11 +556,11 @@ public class CommonParamValidatorTest {
                     vals.add(tv);
                     params.put(tp, vals);
 
-                    List<DoubleInterval> ranges = (List<DoubleInterval>) m.invoke(paramValidator, params);
+                    List<Interval<Double>> ranges = (List<Interval<Double>>) m.invoke(paramValidator, params);
 
                     Assert.assertNotNull(ranges);
                     Assert.assertEquals(1, ranges.size());
-                    DoubleInterval r = ranges.get(0);
+                    Interval<Double> r = ranges.get(0);
 
                     if (tv == SCALAR) {
                         Assert.assertEquals(1.0, r.getLower(), 0.001);
@@ -588,10 +588,10 @@ public class CommonParamValidatorTest {
                 vals.add(testValues[i]);
             }
             params.put(paramName, vals);
-            List<DoubleInterval> ranges = (List<DoubleInterval>) m.invoke(paramValidator, params);
+            List<Interval<Double>> ranges = (List<Interval<Double>>) m.invoke(paramValidator, params);
             Assert.assertNotNull(ranges);
             Assert.assertEquals(3, ranges.size());
-            for (DoubleInterval r : ranges) {
+            for (Interval<Double> r : ranges) {
                 Assert.assertEquals(12.3, r.getLower(), 0.001);
                 Assert.assertEquals(34.5, r.getUpper(), 0.001);
             }

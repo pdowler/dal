@@ -107,7 +107,7 @@ public class ShapeTest {
 
     @Test
     public void testRange() throws Exception {
-        Range r = new Range(new DoubleInterval(10.0, 11.0), new DoubleInterval(-0.5, 0.5));
+        Range r = new Range(new Interval<Double>(10.0, 11.0), new Interval<Double>(-0.5, 0.5));
         Assert.assertEquals(10.5, r.getCenter().getLongitude(), 1.0e-6);
         Assert.assertEquals(0.0, r.getCenter().getLatitude(), 1.0e-6);
 
@@ -116,40 +116,40 @@ public class ShapeTest {
         Assert.assertEquals(Math.sqrt(2.0), r.getSize(), 1.0e-4);
         
         // area at high lat
-        r = new Range(new DoubleInterval(10.0, 11.0), new DoubleInterval(60.0, 61.0));
+        r = new Range(new Interval<Double>(10.0, 11.0), new Interval<Double>(60.0, 61.0));
         Assert.assertEquals(0.5, r.getArea(), 1.0e-2);
         Assert.assertTrue(1.0 < r.getSize() && r.getSize() < Math.sqrt(2.0));
         
-        r = new Range(new DoubleInterval(10.0, 11.0), new DoubleInterval(-61.0, -60.0));
+        r = new Range(new Interval<Double>(10.0, 11.0), new Interval<Double>(-61.0, -60.0));
         Assert.assertEquals(0.5, r.getArea(), 1.0e-2);
         Assert.assertTrue(1.0 < r.getSize() && r.getSize() < Math.sqrt(2.0));
         
         // north pole
-        r = new Range(new DoubleInterval(10.0, 11.0), new DoubleInterval(89.0, 90.0));
+        r = new Range(new Interval<Double>(10.0, 11.0), new Interval<Double>(89.0, 90.0));
         Assert.assertEquals(0.009, r.getArea(), 1.0e-3);
         Assert.assertEquals(1.0, r.getSize(), 1.0e-2); // triangle
         
         // south pole
-        r = new Range(new DoubleInterval(10.0, 11.0), new DoubleInterval(-90.0, -89.0));
+        r = new Range(new Interval<Double>(10.0, 11.0), new Interval<Double>(-90.0, -89.0));
         Assert.assertEquals(0.009, r.getArea(), 1.0e-3);
         Assert.assertEquals(1.0, r.getSize(), 1.0e-2); // triangle
         
         try {
-            Range ir = new Range(new DoubleInterval(-1.0, 1.0), new DoubleInterval(12.0, 13.0));
+            Range ir = new Range(new Interval<Double>(-1.0, 1.0), new Interval<Double>(12.0, 13.0));
             Assert.fail("expected IllegalArgumentException, got: " + ir);
         } catch (IllegalArgumentException expected) {
             log.info("caught expected: " + expected);
         }
         
         try {
-            Range ir = new Range(new DoubleInterval(1.0, 2.0), new DoubleInterval(91.0, 93.0));
+            Range ir = new Range(new Interval<Double>(1.0, 2.0), new Interval<Double>(91.0, 93.0));
             Assert.fail("expected IllegalArgumentException, got: " + ir);
         } catch (IllegalArgumentException expected) {
             log.info("caught expected: " + expected);
         }
         
         try {
-            Range ir = new Range(new DoubleInterval(1.0, 2.0), new DoubleInterval(-91.0, -90.0));
+            Range ir = new Range(new Interval<Double>(1.0, 2.0), new Interval<Double>(-91.0, -90.0));
             Assert.fail("expected IllegalArgumentException, got: " + ir);
         } catch (IllegalArgumentException expected) {
             log.info("caught expected: " + expected);

@@ -70,7 +70,6 @@
 package ca.nrc.cadc.dali.util;
 
 
-import ca.nrc.cadc.dali.DoubleInterval;
 import ca.nrc.cadc.dali.Interval;
 import org.apache.log4j.Logger;
 import org.junit.Assert;
@@ -84,6 +83,8 @@ public class DoubleIntervalFormatTest
 {
     private static final Logger log = Logger.getLogger(DoubleIntervalFormatTest.class);
 
+    DoubleIntervalFormat format = new DoubleIntervalFormat(true);
+    
     public DoubleIntervalFormatTest() { }
     
     @Test
@@ -92,7 +93,6 @@ public class DoubleIntervalFormatTest
         log.debug("testValue");
         try
         {
-            DoubleIntervalFormat format = new DoubleIntervalFormat();
             Interval<Double> expected = new Interval<Double>(1.0, 2.0);
             
             String result = format.format(expected);
@@ -114,7 +114,6 @@ public class DoubleIntervalFormatTest
         log.debug("testScalar");
         try
         {
-            DoubleIntervalFormat format = new DoubleIntervalFormat();
             Interval<Double> expected = new Interval<Double>(2.0, 2.0);
             
             String result = format.format(expected);
@@ -136,7 +135,6 @@ public class DoubleIntervalFormatTest
         log.debug("testOpen");
         try
         {
-            DoubleIntervalFormat format = new DoubleIntervalFormat();
             Interval<Double> expected = new Interval<Double>(0.0, Double.POSITIVE_INFINITY);
             
             String result = format.format(expected);
@@ -169,8 +167,6 @@ public class DoubleIntervalFormatTest
     {
         log.debug("testInvalidStringRep");
 
-        DoubleIntervalFormat format = new DoubleIntervalFormat();
-        
         String tooShort = "1.0";
         String tooLong = "1.0 2.0 3.0";
 
@@ -185,8 +181,6 @@ public class DoubleIntervalFormatTest
     public void testNull() throws Exception
     {
         log.debug("testNull");
-
-        DoubleIntervalFormat format = new DoubleIntervalFormat();
 
         String s = format.format(null);
         Assert.assertEquals("", s);

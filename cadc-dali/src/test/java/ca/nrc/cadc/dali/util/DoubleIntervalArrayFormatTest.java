@@ -67,7 +67,6 @@
 
 package ca.nrc.cadc.dali.util;
 
-import ca.nrc.cadc.dali.DoubleInterval;
 import ca.nrc.cadc.dali.Interval;
 import org.apache.log4j.Logger;
 import org.junit.Assert;
@@ -81,19 +80,20 @@ public class DoubleIntervalArrayFormatTest {
 
     private static final Logger log = Logger.getLogger(DoubleIntervalArrayFormatTest.class);
 
+    DoubleIntervalArrayFormat format = new DoubleIntervalArrayFormat(true);
+    
     public DoubleIntervalArrayFormatTest() {
     }
 
     @Test
     public void testValue() {
         log.debug("testValue");
-        DoubleIntervalArrayFormat format = new DoubleIntervalArrayFormat();
 
         try {
             Interval<Double>[] expected = new Interval[]{
-                new DoubleInterval(1.0, 2.0),
-                new DoubleInterval(3.0, 4.0),
-                new DoubleInterval(5.0, 6.0)
+                new Interval<Double>(1.0, 2.0),
+                new Interval<Double>(3.0, 4.0),
+                new Interval<Double>(5.0, 6.0)
             };
 
             String result = format.format(expected);
@@ -114,8 +114,6 @@ public class DoubleIntervalArrayFormatTest {
     public void testInvalidStringRep() throws Exception {
         log.debug("testInvalidStringRep");
 
-        DoubleIntervalArrayFormat format = new DoubleIntervalArrayFormat();
-
         String tooShort = "1.0";
         String oddLength = "1.0 2.0 3.0 4.0 5.0";
 
@@ -133,8 +131,6 @@ public class DoubleIntervalArrayFormatTest {
     @Test
     public void testNull() throws Exception {
         log.debug("testNull");
-
-        DoubleIntervalArrayFormat format = new DoubleIntervalArrayFormat();
 
         String s = format.format(null);
         Assert.assertEquals("", s);

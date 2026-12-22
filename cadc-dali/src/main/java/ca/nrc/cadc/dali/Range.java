@@ -127,6 +127,15 @@ public class Range implements Shape {
                 0.5 * (latitude.getUpper() + latitude.getLower()));
     }
 
+    public double[] toArray() {
+        double[] arr = new double[4];
+        arr[0] = longitude.getLower();
+        arr[1] = longitude.getUpper();
+        arr[2] = latitude.getLower();
+        arr[3] = latitude.getUpper();
+        return arr;
+    }
+
     @Override
     public boolean equals(Object obj) {
         if (obj == null) {

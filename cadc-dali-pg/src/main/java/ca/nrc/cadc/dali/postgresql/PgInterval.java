@@ -67,7 +67,6 @@
 
 package ca.nrc.cadc.dali.postgresql;
 
-import ca.nrc.cadc.dali.DoubleInterval;
 import ca.nrc.cadc.dali.Interval;
 import java.util.ArrayList;
 import java.util.Collections;
