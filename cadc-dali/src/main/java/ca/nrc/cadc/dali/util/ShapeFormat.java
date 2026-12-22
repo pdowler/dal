@@ -83,17 +83,14 @@ public class ShapeFormat implements Format<Shape> {
 
     private static final Logger log = Logger.getLogger(ShapeFormat.class);
 
-    private final PointFormat pointF = new PointFormat();
-    private final CircleFormat circleF = new CircleFormat();
-    private final PolygonFormat polyF = new PolygonFormat();
+    private final CircleFormat circleF;
+    private final PolygonFormat polyF;
     private final RangeFormat rangeF;
 
-    public ShapeFormat() {
-        this(false);
-    }
-
-    public ShapeFormat(boolean supportSIA2) {
-        this.rangeF = new RangeFormat(supportSIA2);
+    public ShapeFormat(boolean votableStyle, boolean sia2clip) {
+        this.circleF = new CircleFormat(votableStyle);
+        this.polyF = new PolygonFormat(votableStyle);
+        this.rangeF = new RangeFormat(votableStyle, sia2clip);
     }
 
     @Override

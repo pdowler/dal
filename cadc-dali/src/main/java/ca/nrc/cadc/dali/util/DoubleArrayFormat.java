@@ -76,8 +76,12 @@ import java.util.Iterator;
  *
  */
 public class DoubleArrayFormat implements Format<double[]> {
-    private final DoubleFormat fmt = new DoubleFormat();
+    private final DoubleFormat fmt;
     
+    public DoubleArrayFormat(boolean votableStyle) {
+        this.fmt = new DoubleFormat(votableStyle);
+    }
+
     /**
      * Takes an double[] and returns the standard String representation.
      * If the double[] is null an empty String is returned.
@@ -92,7 +96,7 @@ public class DoubleArrayFormat implements Format<double[]> {
 
         StringBuilder sb = new StringBuilder();
         for (double d : object) {
-            sb.append(Double.toString(d));
+            sb.append(fmt.format(d));
             sb.append(" ");
         }
         return sb.toString().trim();

@@ -83,19 +83,13 @@ public class RangeFormat implements Format<Range> {
     private static final Logger log = Logger.getLogger(RangeFormat.class);
 
     private final DoubleIntervalArrayFormat diaf = new DoubleIntervalArrayFormat();
-    private final DoubleArrayFormat fmt = new DoubleArrayFormat();
+    private final DoubleArrayFormat fmt ;
 
-    private final boolean sia2;
+    private final boolean sia2clip;
 
-    public RangeFormat() {
-        this.sia2 = false;
-    }
-
-    /**
-     * @param supportSIA2 if true, parse function allows ranges to use -Inf and +inf
-     */
-    public RangeFormat(boolean supportSIA2) {
-        this.sia2 = supportSIA2;
+    public RangeFormat(boolean voTableStyle, boolean sia2clip) {
+        this.fmt = new DoubleArrayFormat(voTableStyle);
+        this.sia2clip = sia2clip;
     }
 
     @Override
@@ -104,7 +98,7 @@ public class RangeFormat implements Format<Range> {
         if (dis.length != 2) {
             throw new IllegalArgumentException("invalid range: found " + dis.length + " intervals");
         }
-        if (sia2) {
+        if (sia2clip) {
             // clip infinite to coordinate limits
             double long1 = dis[0].getLower();
             if (dis[0].getLower().isInfinite()) {
@@ -122,7 +116,7 @@ public class RangeFormat implements Format<Range> {
             if (dis[1].getUpper().isInfinite()) {
                 lat2 = 90.0;
             }
-            return new Range(new DoubleInterval(long1, long2), new DoubleInterval(lat1, lat2));
+            return new Range(new Interval<Double>(long1, long2), new Interval<Double>(lat1, lat2));
         }
         return new Range(dis[0], dis[1]);
     }

@@ -85,26 +85,24 @@ public class DoubleFormat implements Format<Double> {
         this.voTableStyle = voTableStyle;
     }
 
-    /**
-     * Takes the passed in Double and returns the String representation of that Double.
-     * If the Double is null an empty String is returned.
-     *
-     * @param object Double to format
-     * @return String representation of the Double
-     */
     @Override
     public String format(Double object) {
         if (object == null) {
             return "";
         }
-        if (object.isInfinite() && voTableStyle) {
-            if (object < 0.0) {
+        return format(object.doubleValue());
+    }
+    
+    public String format(double d) {
+        
+        if (Double.isInfinite(d) && voTableStyle) {
+            if (d < 0.0) {
                 return "-Inf";
             } else {
                 return "+Inf";
             }
         }
-        return object.toString();
+        return Double.toString(d);
     }
 
     /**

@@ -74,14 +74,12 @@ package ca.nrc.cadc.dali.util;
  * @author pdowler
  */
 public class FloatArrayFormat implements Format<float[]> {
+    private final FloatFormat fmt;
 
-    /**
-     * Takes an float[] and returns the default String representation.
-     * If the float[] is null an empty String is returned.
-     *
-     * @param object float[]to format.
-     * @return String representation of the float[].
-     */
+    public FloatArrayFormat(boolean votableStyle) {
+        this.fmt = new FloatFormat(votableStyle);
+    }
+
     public String format(float[] object) {
         if (object == null) {
             return "";
@@ -89,18 +87,12 @@ public class FloatArrayFormat implements Format<float[]> {
 
         StringBuilder sb = new StringBuilder();
         for (float f : object) {
-            sb.append(Float.toString(f));
+            sb.append(fmt.format(f));
             sb.append(" ");
         }
         return sb.toString().trim();
     }
 
-    /**
-     * Parses a String to a float[].
-     *
-     * @param s the String to parse.
-     * @return float[] value of the String.
-     */
     public float[] parse(String s) {
         if (s == null || s.isEmpty()) {
             return null;
@@ -108,7 +100,7 @@ public class FloatArrayFormat implements Format<float[]> {
             String[] tokens = s.split(" +");
             float[] array = new float[tokens.length];
             for (int i = 0; i < tokens.length; i++) {
-                array[i] = Float.parseFloat(tokens[i]);
+                array[i] = fmt.parse(tokens[i]);
             }
             return array;
         }

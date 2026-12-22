@@ -83,9 +83,10 @@ import org.apache.log4j.Logger;
 public class MultiShapeFormat implements Format<MultiShape> {
     private static final Logger log = Logger.getLogger(MultiShapeFormat.class);
 
-    private final ShapeFormat fmt = new ShapeFormat();
+    private final ShapeFormat fmt;
     
-    public MultiShapeFormat() { 
+    public MultiShapeFormat(boolean votableStyle) {
+        this.fmt = new ShapeFormat(votableStyle, false);
     }
 
     @Override

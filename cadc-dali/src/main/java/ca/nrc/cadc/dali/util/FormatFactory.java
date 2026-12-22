@@ -82,6 +82,12 @@ public class FormatFactory {
 
     private static final Logger log = Logger.getLogger(FormatFactory.class);
 
+    private final boolean votableStyleOutput;
+    
+    public FormatFactory(boolean votableStyleOutput) {
+        this.votableStyleOutput = votableStyleOutput;
+    }
+
     /**
      * Create a new Format object.
      * 
@@ -143,29 +149,29 @@ public class FormatFactory {
         } else if (datatype.equalsIgnoreCase("float")) {
             if (isArray(field)) {
                 if ("point".equalsIgnoreCase(field.xtype)) {
-                    ret = new PointFormat();
+                    ret = new PointFormat(votableStyleOutput);
                 } else if ("circle".equals(field.xtype)) {
-                    ret = new CircleFormat();
+                    ret = new CircleFormat(votableStyleOutput);
                 } else if ("polygon".equals(field.xtype)) {
-                    ret = new PolygonFormat();
+                    ret = new PolygonFormat(votableStyleOutput);
                 } else if ("multipolygon".equalsIgnoreCase(field.xtype)) {
                     ret = new MultiPolygonFormat();
                 } else if ("interval".equalsIgnoreCase(field.xtype)) {
                     ret = new DoubleIntervalFormat();
                 } else if (field.getArrayShape().length == 1) {
-                    ret = new FloatArrayFormat();
+                    ret = new FloatArrayFormat(votableStyleOutput);
                 }
             } else {
-                ret = new FloatFormat();
+                ret = new FloatFormat(votableStyleOutput);
             }
         } else if (datatype.equalsIgnoreCase("double")) {
             if (isArray(field)) {
                 if ("point".equalsIgnoreCase(field.xtype)) {
-                    ret = new PointFormat();
+                    ret = new PointFormat(votableStyleOutput);
                 } else if ("circle".equalsIgnoreCase(field.xtype)) {
-                    ret = new CircleFormat();
+                    ret = new CircleFormat(votableStyleOutput);
                 } else if ("polygon".equalsIgnoreCase(field.xtype)) {
-                    ret = new PolygonFormat();
+                    ret = new PolygonFormat(votableStyleOutput);
                 } else if ("multipolygon".equalsIgnoreCase(field.xtype)) {
                     ret = new MultiPolygonFormat(); // backwards compat: remove asap
                 } else if ("interval".equalsIgnoreCase(field.xtype)) {
@@ -177,12 +183,12 @@ public class FormatFactory {
                 } else if ("multiinterval".equals(field.xtype)) {
                     ret = new DoubleIntervalArrayFormat();
                 } else if (field.getArrayShape().length == 1) {
-                    ret = new DoubleArrayFormat();
+                    ret = new DoubleArrayFormat(votableStyleOutput);
                 } else if (field.getArrayShape().length == 2) {
                     ret = new DoubleArray2DFormat(field.getArrayShape());
                 }
             } else {
-                ret = new DoubleFormat();
+                ret = new DoubleFormat(votableStyleOutput);
             }
         } else if (datatype.equalsIgnoreCase("floatComplex")) {
             throw new UnsupportedOperationException("floatComplex datatype not supported for column " + field.getName());
@@ -199,9 +205,9 @@ public class FormatFactory {
                 } else if ("uri".equalsIgnoreCase(field.xtype)) { // DALI-1.2
                     ret = new URIFormat();
                 } else if ("shape".equals(field.xtype)) { // DALI-1.2
-                    ret = new ShapeFormat();
+                    ret = new ShapeFormat(votableStyleOutput, false);
                 } else if ("multishape".equals(field.xtype)) { // DALI-1.2
-                    ret = new MultiShapeFormat();
+                    ret = new MultiShapeFormat(votableStyleOutput);
                 } else if ("adql:timestamp".equalsIgnoreCase(field.xtype)) { // obsolete
                     String arraySize = field.getArraysize();
                     int computedArraySize = getComputedArraySizeForTimestamp(arraySize);

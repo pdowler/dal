@@ -84,9 +84,10 @@ public class PolygonFormat implements Format<Polygon> {
 
     private static final Logger log = Logger.getLogger(PolygonFormat.class);
 
-    private final DoubleArrayFormat fmt = new DoubleArrayFormat();
+    private final DoubleArrayFormat fmt;
 
-    public PolygonFormat() {
+    public PolygonFormat(boolean voTableStyle) {
+        this.fmt = new DoubleArrayFormat(voTableStyle);
     }
 
     public Polygon parse(String s) {

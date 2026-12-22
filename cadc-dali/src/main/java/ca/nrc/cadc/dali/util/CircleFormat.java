@@ -82,9 +82,10 @@ public class CircleFormat implements Format<Circle> {
 
     private static final Logger log = Logger.getLogger(CircleFormat.class);
 
-    private DoubleArrayFormat fmt = new DoubleArrayFormat();
+    private DoubleArrayFormat fmt;
 
-    public CircleFormat() {
+    public CircleFormat(boolean voTableStyle) {
+        this.fmt = new DoubleArrayFormat(voTableStyle);
     }
 
     public Circle parse(String s) {
@@ -103,11 +104,7 @@ public class CircleFormat implements Format<Circle> {
         if (t == null) {
             return "";
         }
-        StringBuilder sb = new StringBuilder();
-        sb.append(t.getCenter().getLongitude()).append(" ");
-        sb.append(t.getCenter().getLatitude()).append(" ");
-        sb.append(t.getRadius());
-        return sb.toString();
+        return fmt.format(t.toArray());
     }
 
 }

@@ -83,9 +83,10 @@ public class PointFormat implements Format<Point> {
 
     private static final Logger log = Logger.getLogger(PointFormat.class);
 
-    private DoubleArrayFormat fmt = new DoubleArrayFormat();
+    private DoubleArrayFormat fmt;
 
-    public PointFormat() {
+    public PointFormat(boolean voTableStyle) {
+        this.fmt = new DoubleArrayFormat(voTableStyle);
     }
 
     public Point parse(String s) {
@@ -105,9 +106,6 @@ public class PointFormat implements Format<Point> {
         if (t == null) {
             return "";
         }
-        StringBuilder sb = new StringBuilder();
-        sb.append(t.getLongitude()).append(" ");
-        sb.append(t.getLatitude());
-        return sb.toString();
+        return fmt.format(t.toArray());
     }
 }
