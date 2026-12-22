@@ -261,7 +261,7 @@ public class VOTableWriter implements TableWriter<VOTableDocument> {
     public void write(VOTableDocument votable, Writer writer, Long maxrec)
             throws IOException {
         if (formatFactory == null) {
-            this.formatFactory = new FormatFactory();
+            this.formatFactory = new FormatFactory(true);
         }
         writeImpl(votable, writer, maxrec);
     }

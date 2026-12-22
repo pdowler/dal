@@ -89,7 +89,7 @@ public class BinaryRowReader {
 
     public BinaryRowReader(List<VOTableField> fields, FormatFactory formatFactory, boolean isBinary2) {
         this.fields = fields;
-        this.formatFactory = formatFactory == null ? new FormatFactory() : formatFactory;
+        this.formatFactory = formatFactory == null ? new FormatFactory(true) : formatFactory;
         this.isBinary2 = isBinary2;
     }
 

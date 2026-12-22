@@ -317,6 +317,10 @@ public class VOTableReaderWriterTest {
     
     private class BrokenFormatFactory extends FormatFactory {
 
+        public BrokenFormatFactory() {
+            super(true);
+        }
+
         @Override
         public Format getFormat(VOTableField field) {
             Format ret = super.getFormat(field);
@@ -620,7 +624,7 @@ public class VOTableReaderWriterTest {
         final VOTableTable expectedVOTableTable = expectedVOTableResource.getTable();
         final List<VOTableField> expectedFields = expectedVOTableTable.getFields();
         final List<List<Object>> expectedRows = new ArrayList<>();
-        final FormatFactory formatFactory = new FormatFactory();
+        final FormatFactory formatFactory = new FormatFactory(true);
         expectedVOTableTable.getTableData().iterator().forEachRemaining(expectedRows::add);
 
         // Match the formatting.

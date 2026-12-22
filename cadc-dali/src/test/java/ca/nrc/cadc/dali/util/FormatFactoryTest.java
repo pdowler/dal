@@ -84,13 +84,14 @@ public class FormatFactoryTest {
     static {
         Log4jInit.setLevel("ca.nrc.cadc.dali", Level.INFO);
     }
+
     public FormatFactoryTest() { 
     }
     
     @Test
     public void testDALI() {
         // test DALI xtype support
-        FormatFactory ff = new FormatFactory();
+        FormatFactory ff = new FormatFactory(true);
         
         VOTableField vf = new VOTableField("foo", "char", "*");
         Format actual;
@@ -99,6 +100,11 @@ public class FormatFactoryTest {
         actual = ff.getFormat(vf);
         log.info(vf + " " + actual.getClass().getName());
         Assert.assertEquals(UUIDFormat.class, actual.getClass());
+
+        vf.xtype = "uri";
+        actual = ff.getFormat(vf);
+        log.info(vf + " " + actual.getClass().getName());
+        Assert.assertEquals(URIFormat.class, actual.getClass());
         
         vf.xtype = "shape";
         actual = ff.getFormat(vf);

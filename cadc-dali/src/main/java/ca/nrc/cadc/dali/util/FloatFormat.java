@@ -89,14 +89,18 @@ public class FloatFormat implements Format<Float> {
         if (object == null) {
             return "";
         }
-        if (object.isInfinite() && voTableStyle) {
-            if (object < 0.0) {
+        return format(object.floatValue());
+    }
+    
+    public String format(float f) {
+        if (Float.isInfinite(f) && voTableStyle) {
+            if (f < 0.0) {
                 return "-Inf";
             } else {
                 return "+Inf";
             }
         }
-        return object.toString();
+        return Float.toString(f);
     }
 
     /**

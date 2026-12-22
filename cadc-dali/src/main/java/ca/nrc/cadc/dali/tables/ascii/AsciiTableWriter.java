@@ -202,7 +202,7 @@ public class AsciiTableWriter implements TableWriter<VOTableDocument> {
     public void write(VOTableDocument votable, Writer writer, Long maxrec)
             throws IOException {
         if (formatFactory == null) {
-            this.formatFactory = new FormatFactory();
+            this.formatFactory = new FormatFactory(false);
         }
         writeImpl(votable, writer, maxrec);
     }

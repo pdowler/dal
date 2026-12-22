@@ -222,7 +222,7 @@ public class VOTableReader implements TableReader {
     public VOTableDocument read(Reader reader)
             throws IOException {
         if (formatFactory == null) {
-            this.formatFactory = new FormatFactory();
+            this.formatFactory = new FormatFactory(true);
         }
         return readImpl(reader);
     }
